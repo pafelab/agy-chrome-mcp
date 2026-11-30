@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity Bridge</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f17;
+        --surface: #111827;
+        --border: #1f2937;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --emerald: #10b981;
+        --amber: #f59e0b;
+        --red: #ef4444;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        width: 370px;
+        min-height: 460px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .ws-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: var(--muted);
+      }
+
+      .dot.connected { background: var(--emerald); }
+      .dot.reconnecting, .dot.connecting { background: var(--amber); }
+      .dot.disconnected { background: var(--red); }
+
+      main {
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+
+      input[type="text"] {
+        flex: 1;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        padding: 7px 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+      }
+
+      input[type="text"]:focus {
+        outline: 1px solid var(--accent);
+        border-color: var(--accent);
+      }
+
+      button {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      button:hover {
+        background: #1e293b;
+      }
+
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      button.primary:hover {
+        background: #2563eb;
+      }
+
+      button.danger {
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.4);
+        color: #fca5a5;
+      }
+
+      button.danger:hover {
+        background: #dc2626;
+        color: #ffffff;
+      }
+
+      .tab-card {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .tab-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .tab-title {
+        font-weight: 600;
+        font-size: 12.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tab-url {
+        font-size: 11px;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .log-list {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface);
+        max-height: 210px;
+        overflow-y: auto;
+      }
+
+      .log-item {
+        display: grid;
+        grid-template-columns: 44px 36px 1fr 44px;
+        gap: 6px;
+        align-items: center;
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--border);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .log-item:last-child {
+        border-bottom: none;
+      }
+
+      .method { font-weight: 600; color: #93c5fd; }
+      .status-ok { color: var(--emerald); }
+      .status-err { color: var(--red); }
+      .status-pending { color: var(--amber); }
+
+      .path {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text);
+      }
+
+      .dur {
+        text-align: right;
+        color: var(--muted);
+      }
+
+      .empty {
+        padding: 20px 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .link-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .link-btn:hover {
+        background: transparent;
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">Antigravity Bridge</div>
+      <div class="ws-status" id="ws-status">
+        <span class="dot disconnected" id="ws-dot"></span>
+        <span id="ws-label">Disconnected</span>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-label">
+          <span>WebSocket Relay Endpoint</span>
+          <span id="reconnect-meta"></span>
+        </div>
+        <div class="row">
+          <input type="text" id="ws-url-input" value="ws://localhost:8765" aria-label="WebSocket URL" />
+          <button type="button" id="reconnect-btn">Connect</button>
+        </div>
+      </section>
+
+      <section class="tab-card">
+        <div class="tab-meta">
+          <div style="min-width: 0; flex: 1;">
+            <div class="tab-title" id="tab-title">No attached tab</div>
+            <div class="tab-url" id="tab-url">Click Attach Tab to enable CDP & Network inspection</div>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="primary" id="attach-btn" style="flex: 1;">Attach Active Tab</button>
+          <button type="button" class="danger" id="stop-btn">Emergency Stop</button>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label">
+          <span id="network-count-label">Intercepted XHR / Fetch (0)</span>
+          <button type="button" class="link-btn" id="clear-logs-btn">Clear</button>
+        </div>
+        <div class="log-list" id="log-list">
+          <div class="empty">No XHR/Fetch requests captured yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

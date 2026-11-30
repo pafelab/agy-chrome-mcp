@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Browser-Use Bridge",
+  "version": "1.0.0",
+  "description": "Bi-directional Chrome DevTools Protocol (CDP) bridge, real-time virtual cursor overlay, and XHR/Fetch network inspector for the Antigravity AI Agent.",
+  "permissions": [
+    "debugger",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Antigravity Bridge",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

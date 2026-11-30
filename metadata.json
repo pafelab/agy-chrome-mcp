@@ -1,0 +1,6 @@
+{
+  "name": "Antigravity Browser-Use Bridge",
+  "description": "Manifest V3 Chrome Extension, Local WebSocket Relay Server, and interactive live simulator for the Antigravity AI Agent browser automation bridge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

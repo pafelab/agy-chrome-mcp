@@ -1,0 +1,15 @@
+{
+  "name": "antigravity-relay-server",
+  "version": "1.0.0",
+  "description": "Local WebSocket & HTTP JSON-RPC relay server bridging the Antigravity AI Agent with the Chrome Manifest V3 extension.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp-server.js",
+    "test:client": "node test-client.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
